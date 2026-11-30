@@ -2,19 +2,19 @@
 
 本技能根据下列 GitHub 项目公开展示的流程和能力设计。我们借鉴的是工作流思路，没有复制其代码或整段提示词。
 
-星数记录于 2026-11-13，只表示项目在 GitHub 上受到关注，不代表法律准确性或输出质量。其中 [patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill) 的能力描述于 2026-11-26 对照提交 [`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/commit/735711ea989cfd0272bb230bd5c0b591339bb8f1) 复核，星数没有重计。
+星数记录于 2026-11-13，只表示项目在 GitHub 上受到关注，不代表法律准确性或输出质量。其中 [patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill) 的能力描述于 2026-11-28 对照提交 [`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/commit/b72cb4ac335b6a2cb67daf793d072252e5993444) 复核，上一针是 2026-11-26 的 [`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/commit/735711ea989cfd0272bb230bd5c0b591339bb8f1)。[sati](https://github.com/xujian519/sati) 于 2026-11-29 对照提交 [`10c3cd68`](https://github.com/xujian519/sati/commit/10c3cd689a470c1a535e6531550bdae78be3c8b3) 复核，比较起点是 [`e58ad9b3`](https://github.com/xujian519/sati/commit/e58ad9b34e9f9522713471c25491c29dd6bb8c7c)。星数没有重计。
 
 ## 主要参考
 
 | 项目 | 借鉴的做法 |
 |---|---|
-| [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)（约 13.4k 星） | 将交底、申请文件、检索、案卷和审查答复拆成不同任务入口。2026-11-26 另增须点名的专利蒸馏：用本地申请文件归纳同一类型的写法，并按案件对照交底和权利要求，把看得见的取舍与推测分开。本仓库只记录这一思路，不收录其脚本、提示词或示例全文。 |
+| [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)（约 13.4k 星） | 将交底、申请文件、检索、案卷和审查答复拆成不同任务入口。2026-11-26 另增须点名的专利蒸馏：用本地申请文件归纳同一类型的写法，并按案件对照交底和权利要求，把看得见的取舍与推测分开。2026-11-28 增加参考写作：用户要求参照某些专利或已有蒸馏档时，蒸馏可以接到交底和申请。已有蒸馏档直接使用；否则仍要本地交底、申请文件或公开全文。只有公开号，或只有本案技术材料，则不蒸馏。写作只读文风或权要取舍：交底读权要取舍，申请读文风和权要取舍，各自经 distill_ref 读取。蒸馏结果不当技术事实。与本案或写作包规则不合的条目跳过，并在交付时说明。本仓库只记录这一思路，不收录其脚本、提示词或示例全文。 |
 | [7toCR/paper2patent](https://github.com/7toCR/paper2patent)（约 733 星） | 论文转申请文件时保留来源、生成附图，并检查 Word/PDF 产物。项目说明主要在 Codex 中验证。 |
 | [HuangXinzhe/cn-patent-drafting](https://github.com/HuangXinzhe/cn-patent-drafting)（约 8 星） | 准备申请材料包、请求书信息表、提交清单和权利要求支持检查。 |
 | [soarsky1991/evidence-first-patent-skill](https://github.com/soarsky1991/evidence-first-patent-skill) | 记录每项技术事实的来源，区分实测、记载、推断和设想。 |
 | [yjmm10/patent-skills](https://github.com/yjmm10/patent-skills) | 组织交底书、申请文件、规范核对和版本迭代。 |
 | [yizchu/patent-compose-skill](https://github.com/yizchu/patent-compose-skill) | 规划申请组合和权利要求层次，预演审查意见。 |
-| [xujian519/sati](https://github.com/xujian519/sati) | 记录案卷阶段、期限、费用和人工确认点。它是桌面应用，不是单独的 SKILL.md。 |
+| [xujian519/sati](https://github.com/xujian519/sati) | 记录案卷阶段、期限、费用和人工确认点。它是桌面应用，不是单独的 SKILL.md。2026-11-29 对照 [`10c3cd68`](https://github.com/xujian519/sati/commit/10c3cd689a470c1a535e6531550bdae78be3c8b3)：桌面端 0.5.1（Beta），阶段目标改为把专利域能力对齐上游 deepseek-harness，并收紧网络请求与定时任务（Cron）的项目存储。专利侧新增权威性三态核验、案卷缺口分类、带取代关系的修订摘要、由 7 段扩到 14 段的审查答复、写法样例、权要错误分类和检索评测基线。扩展案卷字段和 `query_writing_patterns` 默认不在工具注册表中。CI 的 actions/checkout 升到 v7。本仓库只记这些变化，不收录其代码。 |
 | [Mrliubai/patent-assistant-skill-2026](https://github.com/Mrliubai/patent-assistant-skill-2026) | 将检索、申请文件、审查预测和答复拆成多个阶段。 |
 
 ## 本技能的组合方式
