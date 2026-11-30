@@ -1,18 +1,18 @@
 # 专利相关 Codex Skill 项目目录
 
-调研日期：2026-11-13。GitHub 星数为当日显示的近似快照；项目代码、依赖、许可和安装方式可能随时间变化。这里记录作者公开材料中的功能，不代表我们已对每个项目做安装验收。2026-11-26 只复核了中国专利.skill 从 `662bcab` 到 `735711ea` 的公开差异，其他项目没有在当日重查。
+调研日期：2026-11-13。GitHub 星数为当日显示的近似快照；项目代码、依赖、许可和安装方式可能随时间变化。这里记录作者公开材料中的功能，不代表我们已对每个项目做安装验收。2026-11-26 只复核了中国专利.skill 从 `662bcab` 到 `735711ea` 的公开差异，其他项目没有在当日重查。2026-11-28 复核该项目从 `735711ea` 到 `b72cb4ac` 的公开差异；2026-11-29 复核 Sati 从 `e58ad9b3` 到 `10c3cd68` 的公开差异。其余项目没有在这两日重查。
 
 ## 快速比较
 
 | 项目 | GitHub 星数快照 | Codex 情况 | 更适合的任务 | 主要注意点 |
 |---|---:|---|---|---|
-| [中国专利.skill](https://github.com/handsomestWei/patent-disclosure-skill) | 约 13.4k | 通用 Agent Skills；作者安装说明未明确列 Codex，需试装 | 交底、申请文件、检索、解读、OA 辅助；须点名才进入的专利蒸馏 | 依赖较多；蒸馏要本地全文且不代下载；高星不等于适用于 Codex |
+| [中国专利.skill](https://github.com/handsomestWei/patent-disclosure-skill) | 约 13.4k | 通用 Agent Skills；作者安装说明未明确列 Codex，需试装 | 交底、申请文件、检索、解读、OA 辅助；须点名才进入的专利蒸馏；点名后可把蒸馏档接到交底或申请 | 依赖较多；蒸馏要本地全文且不代下载；蒸馏结果不当技术事实；高星不等于适用于 Codex |
 | [Paper2Patent](https://github.com/7toCR/paper2patent) | 733 | 明确支持；作者称主要在 Codex 验证 | 论文转中国发明专利申请草稿、附图和 DOCX/PDF | 重点是“论文转专利”；不能代替查新与代理师判断 |
 | [CN Patent Drafting](https://github.com/HuangXinzhe/cn-patent-drafting) | 8 | 明确支持 Codex | 研发材料到交底书、权利要求、说明书与文档包 | 星数低但 Codex 入口和材料交付路径清楚 |
 | [Patent Skills](https://github.com/yjmm10/patent-skills) | 0 | README 明确支持 Codex | 评估、转写、查新、交底、迭代、DOCX、完整申请草稿 | 查新和 DOCX 有可选依赖；注意规则检索与版本核验 |
 | [Evidence-First Patent Skill](https://github.com/soarsky1991/evidence-first-patent-skill) | 0 | README 给出 Codex 安装方式 | 证据清点、保密筛查、权利要求逐项溯源 | 强项是证据治理和披露准备，不主打最终申请文件 |
 | [Patent Compose Skill](https://github.com/yizchu/patent-compose-skill) | 约 20 | 通用 Skill 目录；未明确验证 Codex | 项目分析、检索、专利布局、撰写与审查预演 | Python 3.10+ 和 Playwright；运行结果需核验 |
-| [Sati](https://github.com/xujian519/sati) | 约 3 | 完整桌面专利代理系统，不是单个 Skill | 检索、文书、OA、期限费用等一体化工作台 | 安装体量大，Node 与本地服务配置较复杂 |
+| [Sati](https://github.com/xujian519/sati) | 约 3 | 完整桌面专利代理系统，不是单个 Skill | 检索、文书、OA、期限费用等一体化工作台；2026-11-29 桌面 0.5.1 另有权威核验和 14 段审查答复 | 安装体量大，Node 与本地服务配置较复杂 |
 | [Patent Assistant 2026](https://github.com/Mrliubai/patent-assistant-skill-2026) | 约 15 | README 给出 Claude Code 安装；Codex 未验证 | 六阶段流程的参考思路：解析、检索、撰写、审查预测、答复 | 先核对仓库中的实际 Skill 文件和可执行入口 |
 
 ## 1. Paper2Patent
@@ -129,7 +129,7 @@
 ## 5. 中国专利.skill
 
 **项目地址：** [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)  
-**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。
+**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。2026-11-28 对照 [`735711ea`…`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/compare/735711ea989cfd0272bb230bd5c0b591339bb8f1...b72cb4ac335b6a2cb67daf793d072252e5993444) 后，版本仍是 5.4.0，能力自述仍是 10 项；用户点名参照专利或已有蒸馏档时，蒸馏可以接到交底和申请写作。
 
 **2026-11-26 复核：专利蒸馏**
 
@@ -140,20 +140,30 @@
 
 产物在当前工作区的 `outputs/patent-distill/` 下按批次存放：批次说明、有申请文件时的合并文风，以及各案件自己的思路档案。文风样本超过 4 份时，只在交付摘要里提示参考上限，读入阶段仍合并全部输入。分类脚本使用仓库里已有的 PyYAML。上游说明可读 Markdown、纯文本和 docx；PDF 需要本机已有 pypdf。实现里若没有 pypdf，还会尝试 PyPDF2。这次差异没有新增依赖清单。
 
-示例在 [`skills/patent-distill/examples/README.md`](https://github.com/handsomestWei/patent-disclosure-skill/blob/735711ea989cfd0272bb230bd5c0b591339bb8f1/skills/patent-distill/examples/README.md)，不是专利全文。上游示例索引第二十六届中国专利金奖（2026）的 30 项，给出专利号、授权公告号，并引用国家知识产权局 2026-08-28 的授奖决定。按该示例的说明，授权公告号不在决定正文中，而是用名单里的专利号于 2026-11-26 在 Google Patents 检索后记下的中国发明授权文献号；名称和专利权人以其所引国知局名单为准。使用前要自己把全文下载到本地。该示例建议先试名单序号 1、9、13、25 四件授权公告：按案件各写一份思路观察，不把这四份并成文风。本目录不转载该名单。
+示例在 [`skills/patent-distill/examples/README.md`](https://github.com/handsomestWei/patent-disclosure-skill/blob/b72cb4ac335b6a2cb67daf793d072252e5993444/skills/patent-distill/examples/README.md)，不是专利全文。上游示例索引第二十六届中国专利金奖（2026）的 30 项，给出专利号、授权公告号，并引用国家知识产权局 2026-08-28 的授奖决定。按该示例的说明，授权公告号不在决定正文中，而是用名单里的专利号于 2026-11-26 在 Google Patents 检索后记下的中国发明授权文献号；名称和专利权人以其所引国知局名单为准。使用前要自己把全文下载到本地。该示例建议先试名单序号 1、9、13、25 四件授权公告：按案件各写一份思路观察，不把这四份并成文风。本目录不转载该名单。2026-11-28 的差异只改了这段说明的措辞，名单事实没有变。
+
+**2026-11-28 复核：蒸馏接到写作**
+
+根路由新增「参考写作」。用户写交底或申请，并说明要参考、按照或仿照某些专利或蒸馏档的写法时，才走这条路。没有说参考，就不主动去找蒸馏档。
+
+- 已经是蒸馏档时，直接交给写作。本地申请文件或公开全文，先过写作入口的门禁，再蒸馏。只有公开号，或手头只有本案技术材料，则不蒸馏。交底请求里分不清是在学写法还是把该专利当现有技术时，先问一句。
+- 交底写作和申请写作各自用 distill_ref 读取蒸馏档。交底读取思路里的权要取舍；申请读取文风和这份取舍。读取结果只辅助写法。
+- 蒸馏结果不能当作技术事实。某一条与本案或该写作包自己的规则不合时，跳过该条，并在交付时说明。
+- 案卷交接可以带上用户点名的蒸馏档路径，交给交底和申请。
+- 这次比较没有修改 `INSTALL.md`，也没有新增依赖清单。distill_ref 读取档案时用的仍是仓库里已有的 PyYAML。根技能版本仍是 5.4.0。
 
 **Codex 兼容状态**
 
-仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径，因此这次复核不改变该标签。
+仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径。2026-11-28 从 `735711ea` 到 `b72cb4ac` 同样没有修改 `INSTALL.md`；README 差异只改了交底和申请两处能力说明，没有改安装路径，也没有出现 Codex。该标签仍是「可移植，待验证」。
 
 **安装与调用**
 
 1. 若试用 Codex，把完整仓库复制到 `.agents/skills/patent-disclosure-skill/`，保留根级 Skill 以及 `skills/` 子目录。专利蒸馏在 `skills/patent-distill/`，没有单独的安装根目录。
-2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根；这次比较没有改这条约定。
+2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根。2026-11-26 和 2026-11-28 两次比较都没有改这条约定。
 3. 试用提示：`请先阅读 patent-disclosure-skill 的入口规则。基于我提供的技术资料，只完成发明交底书的信息盘点和缺口问题清单，告诉我需要哪些依赖和会生成哪些文件，暂不提交或公开任何材料。`
-4. 若试蒸馏，在对话里点名该入口，并给出本地交底、申请文件或已下载全文。不要只给公开号，也不要把推测写成可直接套用的策略。
+4. 若试蒸馏，在对话里点名该入口，并给出本地交底、申请文件或已下载全文。不要只给公开号，也不要把推测写成可直接套用的策略。若要按蒸馏结果写交底或申请，点名已有蒸馏档，或给出本地参照全文。蒸馏笔记只辅助写法，不能当成技术事实。
 
-默认交底流程依赖 Python 3.9+，包含 Playwright / Chrome 或 Edge 等环境；检索、图表、图像和其他子 Skill 可能还需要额外组件。README 上的 Python 3.9+ 标记在这次差异里没有改。逐个功能验收，不能因为仓库被发现就假定全部子功能可运行。
+默认交底流程依赖 Python 3.9+，包含 Playwright / Chrome 或 Edge 等环境；检索、图表、图像和其他子 Skill 可能还需要额外组件。README 上的 Python 3.9+ 标记在 2026-11-26 和 2026-11-28 两次差异里都没有改。逐个功能验收，不能因为仓库被发现就假定全部子功能可运行。
 
 **优点**
 
@@ -168,6 +178,7 @@
 - 模块和依赖很多，初次安装与排障成本高。
 - OA 答复及政策分析需要按官方案卷、法律条文和审查指南逐项核对。
 - 专利蒸馏的金奖材料只是索引，不含全文。观察稿保持草稿，不能写成可直接套用的撰写策略或法律意见。授权公告号是上游检索记录，使用前应自己核对公开文本。
+- 2026-11-28 的参考写作仍要本地全文或已有蒸馏档。蒸馏笔记只辅助写法；与本案或写作包规则不合的条目要跳过，并在交付时说明。
 
 ## 6. Patent Compose Skill
 
@@ -196,6 +207,20 @@
 **项目地址：** [xujian519/sati](https://github.com/xujian519/sati)  
 **定位：** 面向专利从业者的桌面端专利智能体，包含 Skill、检索和工作流工具、知识库与本地服务。它是完整应用，不是可以通过复制一个 `SKILL.md` 就安装的 Codex Skill。
 
+**2026-11-29 复核：** 对照 [`e58ad9b3`…`10c3cd68`](https://github.com/xujian519/sati/compare/e58ad9b34e9f9522713471c25491c29dd6bb8c7c...10c3cd689a470c1a535e6531550bdae78be3c8b3)。比较起点 `e58ad9b3` 是 docs(patent) #868。制图工具 #866，以及文档 #867、#868，都不在这次新增范围内。
+
+桌面端发布 0.5.1。`README.md` 与 `README.zh.md` 写明当前版本 0.5.1（Beta）。阶段目标从 0.5.0 的「让专利制图达到生产可用」，改为把专利域能力对齐上游 deepseek-harness，并收紧网络请求和定时任务（Cron）存储的稳定性。README 这句话也提到附图、撰写和审查按批补齐；附图能力本身不在本比较的新增提交里。README 的安装步骤不在这次差异中。根 `package.json` 的 Node 要求仍是 `>=22.13.0`。本目录没有重装验收。
+
+这一针里与专利能力直接相关的是 P0/P1 对齐（#880），只记目录层：
+
+- 权威性闸门核验法条引用、法律时效和清单审批，结果分已核验、发现问题、未完成核验三态。
+- 案卷缺口按类型分诊。修订要有摘要，并标明这一轮取代哪一轮。
+- 审查意见答复从 7 段变为 14 段，中间加入对抗预判和复核。
+- 另有写法样例、权要错误分类（18 个子类，其中 16 个可机器检查，另外 2 个标明须人工判断）和检索评测基线。
+- 扩展后的案卷字段，以及 `query_writing_patterns`，要在网关里单独打开。默认工具注册表不含它们。
+
+同范围还有网络响应体的超时与取消、Cron 按项目身份隔离存储，以及 CI 的 actions/checkout 升到 v7。依赖有小版本升级。本目录不收录上游代码或架构说明。Codex 仍不是它的安装目标。
+
 **适合什么时候用**
 
 - 需要单独评估一个专利专用工作台，涉及检索、文书、OA、权利要求对照、案件期限或费用。
@@ -215,6 +240,7 @@
 - 安装和运行成本明显高于单一 Skill。
 - README 中的工具数量和知识库规模是项目自述，随版本变化，不能当成独立质量验证。
 - 本目录没有验证其服务与 Codex 的直接集成。
+- 桌面 0.5.1 的扩展案卷字段和写法查询不是默认工具集。看到工具清单时要确认网关是否打开。这次没有重装，也没有核对其余安装步骤是否相对更早版本有变；README 差异只改了版本说明。
 
 ## 8. Patent Assistant 2026
 
