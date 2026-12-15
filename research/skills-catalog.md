@@ -129,7 +129,7 @@
 ## 5. 中国专利.skill
 
 **项目地址：** [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)  
-**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。2026-11-28 对照 [`735711ea`…`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/compare/735711ea989cfd0272bb230bd5c0b591339bb8f1...b72cb4ac335b6a2cb67daf793d072252e5993444) 后，版本仍是 5.4.0，能力自述仍是 10 项；用户点名参照专利或已有蒸馏档时，蒸馏可以接到交底和申请写作。2026-12-03 对照 [`b72cb4ac`…`37c865f7`](https://github.com/handsomestWei/patent-disclosure-skill/compare/b72cb4ac335b6a2cb67daf793d072252e5993444...37c865f769f05c2bddfc8080679d54a9adbbe068) 后，根技能版本改为 5.5.0，能力自述仍是 10 项。
+**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。2026-11-28 对照 [`735711ea`…`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/compare/735711ea989cfd0272bb230bd5c0b591339bb8f1...b72cb4ac335b6a2cb67daf793d072252e5993444) 后，版本仍是 5.4.0，能力自述仍是 10 项；用户点名参照专利或已有蒸馏档时，蒸馏可以接到交底和申请写作。2026-12-03 对照 [`b72cb4ac`…`37c865f7`](https://github.com/handsomestWei/patent-disclosure-skill/compare/b72cb4ac335b6a2cb67daf793d072252e5993444...37c865f769f05c2bddfc8080679d54a9adbbe068) 后，根技能版本改为 5.5.0，能力自述仍是 10 项。2026-12-08 对照 [`37c865f7`…`f5ed3c20`](https://github.com/handsomestWei/patent-disclosure-skill/compare/37c865f769f05c2bddfc8080679d54a9adbbe068...f5ed3c200cb042d49962ca6da23abd3e1e41b73f) 后，根技能版本改为 5.6.0，能力自述改为 11 项，新增须点名的专利布局子技能。
 
 **2026-11-26 复核：专利蒸馏**
 
@@ -160,14 +160,30 @@
 - **公布站检索翻页**：翻页是否成功以翻页请求 / 结果区内容变化为准，同一页重复返回不计为新页。需要翻页时，脚本先切到站点「每页 10 条」。未完成停止原因新增 `repeated_page`（翻页后又拿回已有记录）和 `count_mismatch`（翻到末页但条数与「共 N 页」对不上）等，均不得写成完整清单。
 - **同范围其他能力**：PPT 转 Markdown 保留表格结构；公布站深翻页与浏览器拦截有修复。这些脚本和页面本目录没有实际跑过。
 
+**2026-12-08 复核：专利布局子技能与蒸馏、政策简报 HTML**
+
+对照 [`37c865f7`…`f5ed3c20`](https://github.com/handsomestWei/patent-disclosure-skill/compare/37c865f769f05c2bddfc8080679d54a9adbbe068...f5ed3c200cb042d49962ca6da23abd3e1e41b73f)（2026-12-08，5 个提交）。根 `SKILL.md` 版本改为 5.6.0，能力自述由 10 项改为 11 项。
+
+- **专利布局**：保护型 1+N 原来是交底包的旁路，这次拆成独立子技能 `skills/patent-layout/`。用户点名「专利布局 / 专利围栏 / 族树」才进入；写交底、读专利或做对照表都不会自动进入，交底首篇定稿后只在交付末块提示这个口令。起点可以是定稿交底、草稿加材料、申请文件，或已公开、已授权的核心专利。流程是分解 → 突围 → 功效矩阵 → 立项。给人看的主交付是单文件 `专利布局-{时间戳}.html`。用户确认后才写 `briefs/` 分件简报，再交给交底包分件写交底；布局包自己不写交底正文。产物仍在 `outputs/{案件}/fence/`。除根目录已有的 PyYAML 外不另装依赖；查新用的 Playwright 与交底包相同。
+- **蒸馏**：给人看的主交付改为单文件 `专利蒸馏-{档案}-{时间戳}.html`。交底和申请的写作包仍读 Markdown / YAML，Agent 不读、不回写 HTML。蒸馏须点名、要本地全文或已有蒸馏档、蒸馏结果不当技术事实，这些口径没有变。
+- **政策简报**：主交付改为单文件 `POLICY-*.html`，另保留 JSON 底稿（唯一事实源）和供沉淀的 Markdown。
+- **安装说明**：`INSTALL.md` 增加可选「专利布局」一节，分步指令目录改为列出 `skills/patent-layout/prompts/`，不再列交底包旁路 `fence/`。克隆安装的目录没有变：Claude Code `.claude/skills/patent-disclosure-skill`，Cursor `~/.cursor/skills/patent-disclosure-skill/` 或 `.cursor/skills/patent-disclosure-skill/`。
+- **同范围其他变化**：专利地图界面有优化。2026-12-09 的下一次提交只改 README 的赞助位、徽章、效果图和表格排版，不当能力变化。
+
+**2026-12-10 复核：分案核对页**
+
+对照 [`14587632`…`35af18de`](https://github.com/handsomestWei/patent-disclosure-skill/compare/145876324b7e4647405f4dd943f770c89c82303a...35af18deb96df8400281e161bdda060fa7b0da20)（2026-12-10，1 个提交）。申请文件包在发明分案写完 `分案核对稿.md` 后，另出一份给人看的单文件 `分案核对-*.html`。写作仍读 Markdown 核对稿；申请文件四件套和问题清单不出 HTML；Agent 不读、不回写这份 HTML。根技能版本仍是 5.6.0。
+
+之后到 2026-12-13 的 [`ee5e778c`](https://github.com/handsomestWei/patent-disclosure-skill/commit/ee5e778c0d08217e70ed3fdbebb61f7e73c7c203)，蒸馏分类脚本可用 `--role` / `--patent-type` 回答补问，审查答复里一处内部模板路径有更正。这些低于目录级，不改安装路径，也不改上面记下的流程。
+
 **Codex 兼容状态**
 
-仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径。2026-11-28 从 `735711ea` 到 `b72cb4ac` 同样没有修改 `INSTALL.md`；README 差异只改了交底和申请两处能力说明，没有改安装路径，也没有出现 Codex。2026-12-03 从 `b72cb4ac` 到 `37c865f7` 仍未修改 `INSTALL.md`，安装路径约定不变，也没有出现 Codex。该标签仍是「可移植，待验证」。
+仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径。2026-11-28 从 `735711ea` 到 `b72cb4ac` 同样没有修改 `INSTALL.md`；README 差异只改了交底和申请两处能力说明，没有改安装路径，也没有出现 Codex。2026-12-03 从 `b72cb4ac` 到 `37c865f7` 仍未修改 `INSTALL.md`，安装路径约定不变，也没有出现 Codex。2026-12-08 从 `37c865f7` 到 `f5ed3c20` 修改了 `INSTALL.md`，但只增加可选「专利布局」一节并调整分步指令目录列表；克隆安装目录没有变，也没有出现 Codex。之后到 `ee5e778c` 没有再改 `INSTALL.md`。该标签仍是「可移植，待验证」。
 
 **安装与调用**
 
-1. 若试用 Codex，把完整仓库复制到 `.agents/skills/patent-disclosure-skill/`，保留根级 Skill 以及 `skills/` 子目录。专利蒸馏在 `skills/patent-distill/`，没有单独的安装根目录。
-2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根。2026-11-26、2026-11-28 和 2026-12-03 三次比较都没有改这条约定。
+1. 若试用 Codex，把完整仓库复制到 `.agents/skills/patent-disclosure-skill/`，保留根级 Skill 以及 `skills/` 子目录。专利蒸馏在 `skills/patent-distill/`，专利布局在 `skills/patent-layout/`，都没有单独的安装根目录。
+2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根。2026-11-26、2026-11-28 和 2026-12-03 三次比较都没有改这条约定，2026-12-08 到 2026-12-13 的后续比较也没有改。
 3. 试用提示：`请先阅读 patent-disclosure-skill 的入口规则。基于我提供的技术资料，只完成发明交底书的信息盘点和缺口问题清单，告诉我需要哪些依赖和会生成哪些文件，暂不提交或公开任何材料。`
 4. 若试蒸馏，在对话里点名该入口，并给出本地交底、申请文件或已下载全文。不要只给公开号，也不要把推测写成可直接套用的策略。若要按蒸馏结果写交底或申请，点名已有蒸馏档，或给出本地参照全文。蒸馏笔记只辅助写法，不能当成技术事实。
 
@@ -188,6 +204,7 @@
 - 专利蒸馏的金奖材料只是索引，不含全文。观察稿保持草稿，不能写成可直接套用的撰写策略或法律意见。授权公告号是上游检索记录，使用前应自己核对公开文本。
 - 2026-11-28 的参考写作仍要本地全文或已有蒸馏档。蒸馏笔记只辅助写法；与本案或写作包规则不合的条目要跳过，并在交付时说明。
 - 2026-12-03 起对照表主交付是 HTML，不是 Excel。本目录不收录上游对照表工具或模板。检索翻页的 `repeated_page`、`count_mismatch` 等停止原因不得写成完整清单。HTML 对照表、检索翻页和 PPT 转换均未在本机跑过。
+- 2026-12-08 起专利布局须点名，确认前不分件写交底；布局页、蒸馏页、政策简报页和分案核对页都只给人看。本目录不收录这些页面工具或模板，也没有在本机跑过。
 
 ## 6. Patent Compose Skill
 
