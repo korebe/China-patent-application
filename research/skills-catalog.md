@@ -129,7 +129,7 @@
 ## 5. 中国专利.skill
 
 **项目地址：** [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)  
-**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。2026-11-28 对照 [`735711ea`…`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/compare/735711ea989cfd0272bb230bd5c0b591339bb8f1...b72cb4ac335b6a2cb67daf793d072252e5993444) 后，版本仍是 5.4.0，能力自述仍是 10 项；用户点名参照专利或已有蒸馏档时，蒸馏可以接到交底和申请写作。2026-12-03 对照 [`b72cb4ac`…`37c865f7`](https://github.com/handsomestWei/patent-disclosure-skill/compare/b72cb4ac335b6a2cb67daf793d072252e5993444...37c865f769f05c2bddfc8080679d54a9adbbe068) 后，根技能版本改为 5.5.0，能力自述仍是 10 项。2026-12-08 对照 [`37c865f7`…`f5ed3c20`](https://github.com/handsomestWei/patent-disclosure-skill/compare/37c865f769f05c2bddfc8080679d54a9adbbe068...f5ed3c200cb042d49962ca6da23abd3e1e41b73f) 后，根技能版本改为 5.6.0，能力自述改为 11 项，新增须点名的专利布局子技能。
+**定位：** 本次调研中星数最高的专利相关项目。README 展示多个子 Skill：交底、申请文件、交底到申请编排、专利解读、专利地图、审查意见辅助、著录检索和政策简报。2026-11-26 对照 [`662bcab`…`735711ea`](https://github.com/handsomestWei/patent-disclosure-skill/compare/662bcab78df6fe94a04b39a9e4e87cfa91807f47...735711ea989cfd0272bb230bd5c0b591339bb8f1) 后，根技能版本为 5.4.0，能力自述由 9 项改为 10 项，新增须点名的专利蒸馏。2026-11-28 对照 [`735711ea`…`b72cb4ac`](https://github.com/handsomestWei/patent-disclosure-skill/compare/735711ea989cfd0272bb230bd5c0b591339bb8f1...b72cb4ac335b6a2cb67daf793d072252e5993444) 后，版本仍是 5.4.0，能力自述仍是 10 项；用户点名参照专利或已有蒸馏档时，蒸馏可以接到交底和申请写作。2026-12-03 对照 [`b72cb4ac`…`37c865f7`](https://github.com/handsomestWei/patent-disclosure-skill/compare/b72cb4ac335b6a2cb67daf793d072252e5993444...37c865f769f05c2bddfc8080679d54a9adbbe068) 后，根技能版本改为 5.5.0，能力自述仍是 10 项。2026-12-08 对照 [`37c865f7`…`f5ed3c20`](https://github.com/handsomestWei/patent-disclosure-skill/compare/37c865f769f05c2bddfc8080679d54a9adbbe068...f5ed3c200cb042d49962ca6da23abd3e1e41b73f) 后，根技能版本改为 5.6.0，能力自述改为 11 项，新增须点名的专利布局子技能。2026-12-16 对照 [`ee5e778c`…`48c73906`](https://github.com/handsomestWei/patent-disclosure-skill/compare/ee5e778c0d08217e70ed3fdbebb61f7e73c7c203...48c739066bcf62954881de8c79876c47a46299c4) 后，根技能版本改为 5.7.0，新增可选的专利 MCP 薄适配。
 
 **2026-11-26 复核：专利蒸馏**
 
@@ -176,14 +176,25 @@
 
 之后到 2026-12-13 的 [`ee5e778c`](https://github.com/handsomestWei/patent-disclosure-skill/commit/ee5e778c0d08217e70ed3fdbebb61f7e73c7c203)，蒸馏分类脚本可用 `--role` / `--patent-type` 回答补问，审查答复里一处内部模板路径有更正。这些低于目录级，不改安装路径，也不改上面记下的流程。
 
+**2026-12-16 复核：专利 MCP 薄适配**
+
+对照 [`ee5e778c`…`48c73906`](https://github.com/handsomestWei/patent-disclosure-skill/compare/ee5e778c0d08217e70ed3fdbebb61f7e73c7c203...48c739066bcf62954881de8c79876c47a46299c4)（2026-12-16，1 个提交）。根 `SKILL.md` 版本改为 5.7.0，只改了版本号。
+
+- **入口**：新增交底包内的 `prompts/patent_mcp.md`，说明一个可选的薄适配，不预设厂商。用户点名某专利库或某 MCP，或会话里已有专利 MCP（工具名或描述涉及专利的检索、著录、全文、法律状态、同族、引证等）时使用。
+- **交底查新**：有专利 MCP 时，第 5 步走 A0，按这份说明检索并跳过公布站；没有时仍按原来的 3～4 个手段短语检索公布站。A0 失败时转入原来的降级路径，不先跑公布站脚本。
+- **解读取全文**：只有公开号、没有本地全文时优先经专利 MCP 取，把返回的摘要、权利要求书和说明书落成文本，再走原来的提取流程。取不到或该件未收录时回退 `fetch_patent_pdf.py`。外观件仍走 `fetch_design_views.py`。海外件默认仍走 `fetch_gp_fulltext.py`，只有这条路被限流或连不上、且 MCP 收录该件时才用 MCP。
+- **对照表**：缺全文时先经 MCP 取；允许补对照文件、又没有现成检索列表时，可由 MCP 补搜候选。MCP 返回的法律状态和价值评分只作提示，按数据源原话写进备注，不改格子强度，也不替代人审。
+- **专利布局**：功效矩阵查密度时，有专利 MCP 就用它，否则用本包的公布站副本。`hits` 仍记本次取回的一页条数，不是总量。调用失败先用公布站副本查一次，仍失败标 `unchecked`。
+- **安装说明**：`INSTALL.md` 和 README 不在这次差异中，克隆安装目录未改。
+
 **Codex 兼容状态**
 
-仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径。2026-11-28 从 `735711ea` 到 `b72cb4ac` 同样没有修改 `INSTALL.md`；README 差异只改了交底和申请两处能力说明，没有改安装路径，也没有出现 Codex。2026-12-03 从 `b72cb4ac` 到 `37c865f7` 仍未修改 `INSTALL.md`，安装路径约定不变，也没有出现 Codex。2026-12-08 从 `37c865f7` 到 `f5ed3c20` 修改了 `INSTALL.md`，但只增加可选「专利布局」一节并调整分步指令目录列表；克隆安装目录没有变，也没有出现 Codex。之后到 `ee5e778c` 没有再改 `INSTALL.md`。该标签仍是「可移植，待验证」。
+仓库按 Agent Skills 常见格式组织，根目录有 `SKILL.md`，所以结构上有可移植性；但作者的安装文档明确写的是 Claude Code 和 Cursor，没有明确承诺 Codex。应标为“可移植，待验证”，先在隔离测试项目中检查技能发现、依赖运行和输出。2026-11-26 的差异没有修改 `INSTALL.md`，README 差异也没有改安装路径。2026-11-28 从 `735711ea` 到 `b72cb4ac` 同样没有修改 `INSTALL.md`；README 差异只改了交底和申请两处能力说明，没有改安装路径，也没有出现 Codex。2026-12-03 从 `b72cb4ac` 到 `37c865f7` 仍未修改 `INSTALL.md`，安装路径约定不变，也没有出现 Codex。2026-12-08 从 `37c865f7` 到 `f5ed3c20` 修改了 `INSTALL.md`，但只增加可选「专利布局」一节并调整分步指令目录列表；克隆安装目录没有变，也没有出现 Codex。之后到 `48c73906` 也没有再改 `INSTALL.md`。该标签仍是「可移植，待验证」。
 
 **安装与调用**
 
 1. 若试用 Codex，把完整仓库复制到 `.agents/skills/patent-disclosure-skill/`，保留根级 Skill 以及 `skills/` 子目录。专利蒸馏在 `skills/patent-distill/`，专利布局在 `skills/patent-layout/`，都没有单独的安装根目录。
-2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根。2026-11-26、2026-11-28 和 2026-12-03 三次比较都没有改这条约定，2026-12-08 到 2026-12-13 的后续比较也没有改。
+2. 先检查根级 Skill 如何路由到子 Skill，并按该仓库的 `INSTALL.md` 安装 Python、浏览器和其他依赖。作者文档中的安装位置仍是 Claude Code 的 `.claude/skills/patent-disclosure-skill`，以及 Cursor 的 `~/.cursor/skills/patent-disclosure-skill/` 或项目内 `.cursor/skills/patent-disclosure-skill/`。脚本路径相对技能仓库根。2026-11-26、2026-11-28 和 2026-12-03 三次比较都没有改这条约定，2026-12-08 到 2026-12-16 的后续比较也没有改。
 3. 试用提示：`请先阅读 patent-disclosure-skill 的入口规则。基于我提供的技术资料，只完成发明交底书的信息盘点和缺口问题清单，告诉我需要哪些依赖和会生成哪些文件，暂不提交或公开任何材料。`
 4. 若试蒸馏，在对话里点名该入口，并给出本地交底、申请文件或已下载全文。不要只给公开号，也不要把推测写成可直接套用的策略。若要按蒸馏结果写交底或申请，点名已有蒸馏档，或给出本地参照全文。蒸馏笔记只辅助写法，不能当成技术事实。
 
@@ -205,6 +216,7 @@
 - 2026-11-28 的参考写作仍要本地全文或已有蒸馏档。蒸馏笔记只辅助写法；与本案或写作包规则不合的条目要跳过，并在交付时说明。
 - 2026-12-03 起对照表主交付是 HTML，不是 Excel。本目录不收录上游对照表工具或模板。检索翻页的 `repeated_page`、`count_mismatch` 等停止原因不得写成完整清单。HTML 对照表、检索翻页和 PPT 转换均未在本机跑过。
 - 2026-12-08 起专利布局须点名，确认前不分件写交底；布局页、蒸馏页、政策简报页和分案核对页都只给人看。本目录不收录这些页面工具或模板，也没有在本机跑过。
+- 2026-12-16 的专利 MCP 适配要会话里确实接了专利 MCP 才有用；MCP 返回的法律状态和价值评分只是提示，不是结论。本目录没有接任何专利 MCP 试过这些路径。
 
 ## 6. Patent Compose Skill
 
